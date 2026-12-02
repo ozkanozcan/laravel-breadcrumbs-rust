@@ -1,6 +1,6 @@
 [package]
 name = "laravel-breadcrumbs"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -14,9 +14,11 @@ categories = ["web-programming", "template-engine"]
 include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [features]
-default = ["laravel"]
+default = ["laravel", "minijinja"]
 # The Laravel Rust integration: config section, service provider, route bindings and the request extractor.
 laravel = ["dep:laravel-rust"]
+# Adds the `breadcrumbs()` and `breadcrumbs_json_ld()` functions to the framework's MiniJinja views (needs `laravel`).
+minijinja = ["laravel", "laravel-rust/minijinja"]
 
 [dependencies]
 laravel-rust = { version = "0.1", default-features = false, optional = true }

@@ -7,6 +7,8 @@ mod config;
 mod provider;
 mod request;
 mod routes;
+#[cfg(feature = "minijinja")]
+mod view;
 
 pub use config::BreadcrumbsConfig;
 pub use provider::BreadcrumbsServiceProvider;

@@ -4,7 +4,8 @@ use ::laravel::foundation::ServiceProvider;
 
 use crate::registry::Breadcrumbs;
 
-/// Registers the `breadcrumbs` config section and the [`Breadcrumbs`] singleton.
+/// Registers the `breadcrumbs` config section and the [`Breadcrumbs`] singleton. With the `minijinja` feature it also
+/// adds the `breadcrumbs()` and `breadcrumbs_json_ld()` view functions and the `web` middleware that feeds them.
 ///
 /// Pass a function that defines your breadcrumbs and binds them to routes:
 ///
@@ -46,5 +47,13 @@ impl ServiceProvider for BreadcrumbsServiceProvider {
         }
 
         app.instance(breadcrumbs);
+
+        #[cfg(feature = "minijinja")]
+        {
+            app.middleware().web(|web| {
+                web.append(crate::integration::view::RememberTrail);
+            });
+            app.views().minijinja(crate::integration::view::install);
+        }
     }
 }

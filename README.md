@@ -89,6 +89,24 @@ let breadcrumbs = laravel::resolve::<Breadcrumbs>().await?;
 let trail = breadcrumbs.generate("post", &Params::new().with("post", 7).with("title", post.title))?;
 ```
 
+## Render in a template
+
+With the `minijinja` feature the provider registers two functions for the framework's MiniJinja views. They render
+the trail of the route the request matched, in the configured style, and return nothing when the page has no trail:
+
+```html
+<head>{{ breadcrumbs_json_ld() }}</head>
+<main>
+    {{ breadcrumbs() }}
+    {# per call: {{ breadcrumbs(style="tailwind", link_current=true, aria_label="You are here") }} #}
+</main>
+```
+
+The provider adds a small `web` middleware that works out the trail before the handler runs, because a view function
+cannot see the request. Pages outside the `web` group (and error pages for unmatched routes) get an empty trail. In
+strict mode (`BREADCRUMBS_STRICT=true`) a web route without a breadcrumb fails in that middleware. The output is
+marked safe, so no `|safe` filter is needed. JSON-LD URLs are absolute, built from `APP_URL`.
+
 ## Configuration
 
 | Variable | Default | Meaning |
@@ -131,6 +149,7 @@ A complete example is in [`examples/breadcrumbs.rs`](examples/breadcrumbs.rs).
 | Feature | Default | Effect |
 | --- | --- | --- |
 | `laravel` | yes | The `integration` module: config, provider, route bindings, `CurrentTrail`. |
+| `minijinja` | yes | `breadcrumbs()` and `breadcrumbs_json_ld()` template functions (needs `laravel`). |
 
 ## Testing
 

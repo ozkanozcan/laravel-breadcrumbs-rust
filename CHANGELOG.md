@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
 
+## [0.1.2] - 2026-12-02
+
+### Added
+
+- `minijinja` feature (on by default): the provider registers the `breadcrumbs()` and `breadcrumbs_json_ld()` template
+  functions, which render the trail of the current route with the configured style. `breadcrumbs()` accepts the
+  keyword arguments `style`, `link_current` and `aria_label`. A `web` middleware (`RememberTrail`) supplies the route's
+  trail to the functions. Applications that shared the trail with a middleware of their own can drop it.
+
 ## [0.1.1] - 2026-12-02
 
 ### Changed
