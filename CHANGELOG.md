@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-02
+
+First release. A Rust counterpart of the PHP package `diglactic/laravel-breadcrumbs`.
+
+### Added
+
+- `Breadcrumbs` registry: named definitions with parents (`parent`, `parent_with`) and `Params`, `generate` returns
+  a `Trail` from the root to the page. Parent loops and unknown names are typed errors.
+- Rendering: Bootstrap 5 and Tailwind HTML templates (`HtmlOptions`, `Style`), optional link on the current page,
+  and a JSON-LD `BreadcrumbList` (`json_ld`, `json_ld_script`) with absolute URLs. Titles and URLs are escaped,
+  `javascript:` and `data:` URLs are never linked, and the JSON-LD script cannot be closed early by a title.
+- `laravel` feature (default): `BreadcrumbsConfig` section (`BREADCRUMBS_STYLE`, `BREADCRUMBS_LINK_CURRENT`,
+  `BREADCRUMBS_ARIA_LABEL`, `BREADCRUMBS_STRICT`), `BreadcrumbsServiceProvider`, route bindings by handler or URI
+  pattern (`BindsRoutes`), the `CurrentTrail` request extractor and `request.breadcrumbs()`.
+
+### Changed compared with the PHP package
+
+- Laravel Rust routes have no names, so breadcrumbs are bound to a route's handler or URI pattern instead of
+  being named after the route.
+- Definitions are synchronous. Load data in the handler and pass it as `Params` (`trail.generate(..)`), or use the
+  route's parameters.
+- A route without a breadcrumb renders nothing unless `BREADCRUMBS_STRICT` is set.

@@ -1,0 +1,31 @@
+[package]
+name = "laravel-breadcrumbs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Named breadcrumbs with parents and parameters for Laravel Rust, rendered as Bootstrap 5 or Tailwind HTML and as JSON-LD BreadcrumbList"
+repository = "https://github.com/ozkanozcan/laravel-breadcrumbs-rust"
+documentation = "https://docs.rs/laravel-breadcrumbs"
+readme = "README.md"
+keywords = ["laravel", "breadcrumbs", "navigation", "seo", "ozsuite"]
+categories = ["web-programming", "template-engine"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, route bindings and the request extractor.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "breadcrumbs"
