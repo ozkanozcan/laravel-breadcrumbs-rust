@@ -1,6 +1,6 @@
 # laravel-breadcrumbs
 
-> Part of **OzSuite**, open-source packages for Laravel Rust by Özkan Özcan. See [all OzSuite packages](https://github.com/ozkanozcan/laravel-rust-packages).
+> Part of **OzSuite**, open-source packages for Laravel Rust by Özkan Özcan. A community package, not an official Laravel package. See [all OzSuite packages](https://github.com/ozkanozcan/laravel-rust-packages).
 
 Breadcrumbs for [Laravel Rust](https://laravel.com/rust): define named breadcrumbs with parents and parameters,
 generate the trail for the current route, and render it as Bootstrap 5 or Tailwind HTML and as a JSON-LD
