@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
 
+## [0.1.3] - 2026-12-05
+
+### Changed
+
+- The `laravel` feature now accepts Laravel Rust 0.2 as well as 0.1 (`laravel-rust = ">=0.1, <0.3"`). The package
+  builds and its tests pass on both lines.
+
+### Fixed
+
+- The `CurrentTrail` extractor found no route, and so gave an empty trail, on Laravel Rust 0.1.5 and later, which keep the
+  matched route in the request context instead of the request extensions. It now asks the framework for the route.
+
 ## [0.1.2] - 2026-12-02
 
 ### Added

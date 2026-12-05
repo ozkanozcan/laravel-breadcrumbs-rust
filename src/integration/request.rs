@@ -111,11 +111,25 @@ async fn current_trail(route: Option<&CurrentRoute>) -> ::laravel::Result<Curren
     })
 }
 
+/// The matched route of a request that is only available as parts.
+///
+/// Newer framework releases keep the route in the request context instead of the request's
+/// extensions, so reading the extensions directly finds nothing. [`Request::current_route`] knows
+/// both places, and it is the framework's own public way to ask.
+fn matched_route(parts: &Parts) -> Option<CurrentRoute> {
+    let mut http = ::laravel::axum::http::Request::new(::laravel::axum::body::Body::empty());
+    *http.extensions_mut() = parts.extensions.clone();
+
+    Request::from_http(http).current_route().cloned()
+}
+
 impl<S: Send + Sync> FromRequestParts<S> for CurrentTrail {
     type Rejection = ::laravel::Error;
 
     async fn from_request_parts(parts: &mut Parts, _state: &S) -> ::laravel::Result<Self> {
-        current_trail(parts.extensions.get::<CurrentRoute>()).await
+        let route = matched_route(parts);
+
+        current_trail(route.as_ref()).await
     }
 }
 
